@@ -771,7 +771,7 @@ requires-dist = [{ name = "aiohttp", specifier = ">=3.9,<4" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "iot-fixturekit", specifier = "==0.1.0a5" },
+    { name = "iot-fixturekit", specifier = "==0.1.0a6" },
     { name = "pytest", specifier = ">=8,<10" },
 ]
 ha-test = [{ name = "homeassistant", marker = "python_full_version < '3.14'", specifier = ">=2025.10,<2026.1" }]
@@ -1421,11 +1421,11 @@ wheels = [
 
 [[package]]
 name = "iot-fixturekit"
-version = "0.1.0a5"
+version = "0.1.0a6"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b3/40/81892c263fcb97b4b9f41f99e7473402f53d2afdd39debb85600e99c9024/iot_fixturekit-0.1.0a5.tar.gz", hash = "sha256:ce2f4cf104904ffde1519161250e3a4776241d134604e37da99b4b1883b5586b", size = 47125, upload-time = "2026-12-01T18:32:23.602Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4a/0c/0ec949468f9c5565fa5dc4039eacc9c1511fc3199c83b4ad696de5c089af/iot_fixturekit-0.1.0a6.tar.gz", hash = "sha256:3a51adf9c95fcc72305a4354a47369bc443876917be4a63303efce713558f84d", size = 48438, upload-time = "2026-12-01T19:41:27.782Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/98/f262f78524ff2e78f56a9bea952afb2851d5b026d5c1c971a67e881f90ce/iot_fixturekit-0.1.0a5-py3-none-any.whl", hash = "sha256:3977d030baa63348b2d8b0f384c6434eec2346a3d8991db4b84b15c2f3657778", size = 21465, upload-time = "2026-12-01T18:32:22.504Z" },
+    { url = "https://files.pythonhosted.org/packages/37/72/51604f4fcb1b43f55edefe683c6f0f7138fad03e370cbd17e6cf70c2e45b/iot_fixturekit-0.1.0a6-py3-none-any.whl", hash = "sha256:023b04dd4d43969011e48129bc7fc74983a7919d1027d93a9ffca4b6992e69ce", size = 21878, upload-time = "2026-12-01T19:41:26.472Z" },
 ]
 
 [[package]]

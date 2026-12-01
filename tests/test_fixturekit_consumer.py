@@ -1,6 +1,7 @@
 import json
+import pytest
 from pathlib import Path
-from custom_components.cosa_v2.api import parse_endpoint
+from custom_components.cosa_v2.api import CosaPayloadError, parse_endpoint
 
 FIXTURE = Path(__file__).parent / "fixtures" / "cosa-endpoint.json"
 
@@ -34,3 +35,13 @@ def test_fixturekit_regeneration_is_reproducible():
         "ownerEmail", "authToken", "privateNote"
     }
     assert not audit_json(generated)
+
+
+def test_temperature_type_drift_is_rejected_but_measurement_changes_are_valid():
+    data = json.loads(FIXTURE.read_text())["data"]
+    endpoint = data["endpoint"]
+    endpoint["temperature"] = 22.2
+    assert parse_endpoint(data, "endpoint-test-1").room_temperature == 22.2
+    endpoint["temperature"] = "22.2"
+    with pytest.raises(CosaPayloadError, match="Invalid temperature type"):
+        parse_endpoint(data, "endpoint-test-1")

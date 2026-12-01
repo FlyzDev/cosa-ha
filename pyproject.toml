@@ -10,5 +10,5 @@ license = "Apache-2.0"
 testpaths = ["tests"]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "iot-fixturekit==0.1.0a5"]
+dev = ["pytest>=8,<10", "iot-fixturekit==0.1.0a6"]
 ha-test = ["homeassistant>=2025.10,<2026.1; python_version < '3.14'"]

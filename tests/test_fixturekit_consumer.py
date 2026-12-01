@@ -1,0 +1,21 @@
+import json
+from pathlib import Path
+from custom_components.cosa_v2.api import parse_endpoint
+
+FIXTURE = Path(__file__).parent / "fixtures" / "cosa-endpoint.json"
+
+
+def test_published_fixturekit_candidate_preserves_cosa_contract(iot_fixture_check):
+    iot_fixture_check(FIXTURE)
+    fixture = json.loads(FIXTURE.read_text())
+    assert fixture["schema_version"] == 1 and fixture["profile"] == "cosa"
+    data = fixture["data"]
+    snapshot = parse_endpoint(data, "endpoint-test-1")
+    assert snapshot.room_temperature == 21.2
+    assert snapshot.target_temperature == 22
+    assert snapshot.humidity == 45
+    assert snapshot.mode == "manual"
+    assert snapshot.combi_state == "on"
+    assert set(data["endpoint"]) == {
+        "id", "temperature", "humidity", "mode", "option", "homeTemperature", "combiState"
+    }

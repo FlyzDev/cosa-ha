@@ -1,0 +1,16 @@
+{
+  "data": {
+    "endpoint": {
+      "combiState": "on",
+      "homeTemperature": 22,
+      "humidity": 45,
+      "id": "endpoint-test-1",
+      "mode": "manual",
+      "option": "home",
+      "temperature": 21.2
+    },
+    "ok": 1
+  },
+  "profile": "cosa",
+  "schema_version": 1
+}

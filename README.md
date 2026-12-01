@@ -1,4 +1,4 @@
-# Cosa V2 for Home Assistant (experimental public candidate)
+# Cosa V2 for Home Assistant (experimental)
 
 Unofficial custom integration for Cosa thermostats, using the Cosa cloud.
 The normal Home Assistant setup path reads temperature, humidity, target
@@ -7,7 +7,7 @@ by default. The staged preview/window logic is experimental; there is no
 public configuration UI for the optional contact sensor in this candidate.
 Do not use it as a safety-critical heating controller.
 
-## Installation (manual, after public release)
+## Installation (manual)
 Copy custom_components/cosa_v2 into the Home Assistant config
 custom_components directory, restart Home Assistant and add Cosa V2
 from Settings > Devices & services. Supply your own account in Home
@@ -20,5 +20,8 @@ and run python -m pytest -q. Home Assistant-dependent tests require a
 compatible Home Assistant installation. Test with synthetic inputs only.
 
 This is an independent project, not an official Cosa integration.
-The public candidate excludes personal deployment scripts, dashboards,
-raw captures, runbooks and the private repository history.
+The public edition includes the general integration and synthetic tests.
+Apache-2.0; see LICENSE.
+
+FixtureKit is a development-only dependency for generating and checking
+synthetic fixtures, not a Home Assistant runtime requirement.

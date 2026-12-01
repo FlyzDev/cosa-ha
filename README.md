@@ -59,10 +59,10 @@ uv run iot-fixture-audit tests/fixtures/cosa-endpoint.json
 uv run pytest tests/test_fixturekit_consumer.py -q
 ```
 
-FixtureKit is pinned to 0.1.0a4 as a **development-only dependency**; Home
+FixtureKit is pinned to 0.1.0a5 as a **development-only dependency**; Home
 Assistant users do not need to install it. This is an internal, first-party
 consumer project, not an independent endorsement. The sample is entirely
 synthetic. Projection is an allowlist, not automatic anonymization; the
-generic alpha 4 audit does not recognize every credential field (including
-`authToken`). Never commit actual device captures or account identifiers.
+alpha 5 generic audit now recognizes the exact normalized `authToken` key,
+but cannot recognize every credential field. Never commit actual device captures or account identifiers.
 Review all fixtures manually.

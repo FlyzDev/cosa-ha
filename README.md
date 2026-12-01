@@ -66,3 +66,7 @@ synthetic. Projection is an allowlist, not automatic anonymization; the
 alpha 5 generic audit now recognizes the exact normalized `authToken` key,
 but cannot recognize every credential field. Never commit actual device captures or account identifiers.
 Review all fixtures manually.
+
+## Documentation index
+
+A concise [machine-readable documentation index](llms.txt) links to the actual features, usage and limitations of this project.

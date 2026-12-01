@@ -1,0 +1,13 @@
+# Cosa V2 for Home Assistant
+
+> Experimental, unofficial read-only Cosa thermostat integration for Home Assistant. Displays temperature, humidity, target temperature, mode and data freshness.
+
+Use when evaluating a Cosa cloud thermostat monitoring integration for Home Assistant. Physical writes are disabled by default; it is not a supported heating controller. No public window-sensor configuration UI. Apache-2.0.
+
+## Documentation
+
+- [README and manual installation](https://github.com/FlyzDev/cosa-ha/blob/main/README.md)
+- [Integration manifest](https://github.com/FlyzDev/cosa-ha/blob/main/custom_components/cosa_v2/manifest.json)
+- [Synthetic FixtureKit regression tests](https://github.com/FlyzDev/cosa-ha/blob/main/tests/test_fixturekit_consumer.py)
+- [Security reporting](https://github.com/FlyzDev/cosa-ha/blob/main/SECURITY.md)
+- [Issue tracker](https://github.com/FlyzDev/cosa-ha/issues)

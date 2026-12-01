@@ -68,6 +68,26 @@ selected credential-bearing URI patterns,
 but cannot recognize every credential field. Never commit actual device captures or account identifiers.
 Review all fixtures manually.
 
+### Offline HTTP replay
+
+The optional test suite combines FixtureKit projection with
+[VCR.py](https://github.com/kevin1024/vcrpy) (MIT) to exercise the actual
+read-only Cosa API client through aiohttp. It uses exclusively synthetic
+responses, with replay recording disabled and normal DNS/socket-connect
+paths mocked. Cases cover successful reads, HTTP errors, invalid JSON,
+temperature type drift, failure followed by a successful subsequent read,
+and rejection of an unmatched request body. No real network sandbox or
+automatic retry guarantee is implied.
+
+```sh
+uv run --python 3.13 --group ha-test --group replay pytest replay_tests -q
+```
+
+VCR.py is a development-only dependency, not a Home Assistant runtime
+requirement. The standalone GitHub CI job uses Home Assistant 2025.12.5.
+Do not put actual account or device data into replay cassettes.
+
+
 ## Documentation index
 
 A concise [machine-readable documentation index](llms.txt) links to the actual features, usage and limitations of this project.

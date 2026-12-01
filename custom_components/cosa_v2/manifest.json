@@ -1,0 +1,12 @@
+{
+  "domain": "cosa_v2",
+  "name": "Cosa V2 (Experimental)",
+  "version": "0.1.0",
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/FlyzDev/cosa-ha-v2",
+  "issue_tracker": "https://github.com/FlyzDev/cosa-ha-v2/issues",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": []
+}

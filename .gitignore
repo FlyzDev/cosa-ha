@@ -1,0 +1,19 @@
+# Home Assistant secrets and local state
+.storage/
+.env
+.env.*
+secrets.yaml
+**/*token*
+*.apk
+*.apks
+*.aab
+*.log
+
+# Development
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.coverage
+.superpowers/

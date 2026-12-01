@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cosa V2 account",
+        "description": "Sign in to your Cosa account to select a thermostat.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "select_device": {
+        "title": "Select Cosa thermostat",
+        "data": {
+          "device_id": "Device"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew Cosa session",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid Cosa credentials or expired session.",
+      "cannot_connect": "Unable to reach Cosa right now. Try again later.",
+      "no_devices": "No Cosa devices were returned for this account.",
+      "invalid_device": "Selected device was not in the account list.",
+      "unknown": "Cosa returned an invalid or unsupported response."
+    },
+    "abort": {
+      "already_configured": "This thermostat is already configured.",
+      "reauth_successful": "Cosa authentication was renewed successfully."
+    }
+  }
+}

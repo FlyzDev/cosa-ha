@@ -1,0 +1,33 @@
+set_desired_preview:
+  name: Set desired Cosa mode (preview only)
+  description: Save a desired mode and temperature without commanding the physical thermostat.
+  fields:
+    entry_id:
+      name: Integration entry ID
+      description: Optional when only one Cosa V2 device is configured.
+      required: false
+      example: "01EXAMPLE"
+      selector:
+        text:
+    mode:
+      name: Desired mode
+      description: Manual, auto, weekly schedule, or off.
+      required: true
+      selector:
+        select:
+          options:
+            - manual
+            - auto
+            - schedule
+            - "off"
+    temperature:
+      name: Desired temperature
+      description: Optional setpoint in Celsius; omit for off.
+      required: false
+      selector:
+        number:
+          min: 5
+          max: 35
+          step: 0.5
+          unit_of_measurement: "°C"
+          mode: box

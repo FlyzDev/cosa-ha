@@ -15,13 +15,54 @@ Assistant. Do not share account credentials, tokens or diagnostics.
 The existing Cosa integration can remain installed; this uses cosa_v2.
 
 ## Development
-Python 3.13 or 3.14. Install the test dependencies in a virtual environment
-and run python -m pytest -q. Home Assistant-dependent tests require a
-compatible Home Assistant installation. Test with synthetic inputs only.
+Python 3.13.2+ (below 3.14 for the pinned Home Assistant test environment).
+With uv, run the full offline test suite:
+
+```sh
+uv sync --group ha-test
+uv run --group ha-test pytest -q
+```
+
+Test with synthetic inputs only.
 
 This is an independent project, not an official Cosa integration.
 The public edition includes the general integration and synthetic tests.
 Apache-2.0; see LICENSE.
 
-FixtureKit is a development-only dependency for generating and checking
-synthetic fixtures, not a Home Assistant runtime requirement.
+## FixtureKit-powered regression tests
+
+This project uses [IoT FixtureKit](https://github.com/FlyzDev/fixturekit)
+([PyPI](https://pypi.org/project/iot-fixturekit/)) to turn synthetic Cosa API
+responses into small, reproducible regression fixtures.
+
+| Stage | What happens |
+| --- | --- |
+| Input | A synthetic endpoint response includes test-only metadata and credential placeholders. |
+| Projection | An explicit policy retains seven endpoint fields required by the parser and drops three unselected fields. |
+| Audit | FixtureKit checks the resulting fixture for known sensitive patterns. |
+| Contract test | The actual Cosa parser verifies temperature, target temperature, humidity, mode and boiler state. |
+
+The [source input](tests/fixture_sources/cosa-endpoint-input.json),
+[projection policy](tests/fixture_sources/cosa-endpoint-policy.json),
+[generated fixture](tests/fixtures/cosa-endpoint.json) and
+[regression tests](tests/test_fixturekit_consumer.py) are included in this
+repository. Regeneration is checked by the test suite, so changes to the
+fixture contract remain reproducible.
+
+To regenerate and audit the sample after installing the development dependencies:
+
+```sh
+uv run iot-fixturekit tests/fixture_sources/cosa-endpoint-input.json \
+  --policy tests/fixture_sources/cosa-endpoint-policy.json --profile cosa \
+  > tests/fixtures/cosa-endpoint.json
+uv run iot-fixture-audit tests/fixtures/cosa-endpoint.json
+uv run pytest tests/test_fixturekit_consumer.py -q
+```
+
+FixtureKit is pinned to 0.1.0a4 as a **development-only dependency**; Home
+Assistant users do not need to install it. This is an internal, first-party
+consumer project, not an independent endorsement. The sample is entirely
+synthetic. Projection is an allowlist, not automatic anonymization; the
+generic alpha 4 audit does not recognize every credential field (including
+`authToken`). Never commit actual device captures or account identifiers.
+Review all fixtures manually.

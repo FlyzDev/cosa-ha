@@ -19,3 +19,18 @@ def test_published_fixturekit_candidate_preserves_cosa_contract(iot_fixture_chec
     assert set(data["endpoint"]) == {
         "id", "temperature", "humidity", "mode", "option", "homeTemperature", "combiState"
     }
+
+
+def test_fixturekit_regeneration_is_reproducible():
+    from iot_fixturekit import build_fixture
+    from iot_fixturekit.audit import audit_json
+
+    sources = FIXTURE.parent.parent / "fixture_sources"
+    raw = json.loads((sources / "cosa-endpoint-input.json").read_text())
+    policy = json.loads((sources / "cosa-endpoint-policy.json").read_text())
+    generated = build_fixture(raw, policy, profile="cosa")
+    assert generated == json.loads(FIXTURE.read_text())
+    assert set(raw["endpoint"]) - set(generated["data"]["endpoint"]) == {
+        "ownerEmail", "authToken", "privateNote"
+    }
+    assert not audit_json(generated)

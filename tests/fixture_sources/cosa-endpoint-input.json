@@ -1,0 +1,15 @@
+{
+  "ok": 1,
+  "endpoint": {
+    "id": "endpoint-test-1",
+    "temperature": 21.2,
+    "humidity": 45,
+    "mode": "manual",
+    "option": "home",
+    "homeTemperature": 22,
+    "combiState": "on",
+    "ownerEmail": "demo@example.invalid",
+    "authToken": "SYNTHETIC_NOT_A_CREDENTIAL",
+    "privateNote": "SYNTHETIC_NOTE"
+  }
+}

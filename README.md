@@ -76,6 +76,15 @@ selected credential-bearing URI patterns,
 but cannot recognize every credential field. Never commit actual device captures or account identifiers.
 Review all fixtures manually.
 
+### Virtual-time scenario preview
+
+The optional [scenario tests](scenario_tests/README.md) exercise the actual
+Cosa coordinator's freshness boundary and recovery through the published
+FixtureKit Scenario Preview P1. A separate CI job verifies the source ZIP
+and installs the pinned scenario dependencies; the standard development
+and replay suites retain their existing A9 dependency. No physical device
+or network transport is used during the scenario tests.
+
 ### Offline HTTP replay
 
 The optional test suite combines FixtureKit projection with

@@ -33,3 +33,26 @@ jobs:
         run: python -m pip install 'homeassistant==2025.12.5' 'pytest>=8,<10' 'iot-fixturekit==0.1.0a9' 'vcrpy==9.4.2'
       - name: Replay synthetic Cosa responses
         run: python -m pytest replay_tests -q
+  scenario-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact published scenario preview
+        run: |
+          curl --fail --silent --show-error --location --max-time 60 https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip -o "$RUNNER_TEMP/scenario-preview.zip"
+          echo '5f5526174c47d7d9792a632841a9f1113e22f7dbbfc1bdeb3829b1c3d7bbca4e  scenario-preview.zip' > "$RUNNER_TEMP/scenario-preview.sha256"
+          (cd "$RUNNER_TEMP" && sha256sum -c scenario-preview.sha256)
+          python -m zipfile -e "$RUNNER_TEMP/scenario-preview.zip" "$RUNNER_TEMP/scenario-preview"
+      - name: Install separate scenario dependencies
+        run: |
+          python -m pip install homeassistant==2025.12.5
+          python -m pip install --require-hashes --only-binary=:all: -r "$RUNNER_TEMP/scenario-preview/examples/scenario/requirements-offline.txt"
+          python -m pip check
+      - name: Exercise actual coordinator through published preview
+        run: PYTHONPATH="$PWD:$RUNNER_TEMP/scenario-preview" python -m unittest discover -s scenario_tests -v

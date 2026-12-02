@@ -67,7 +67,7 @@ uv run iot-fixture-audit tests/fixtures/cosa-endpoint.json
 uv run --group ha-test python -m pytest tests/test_fixturekit_consumer.py -q
 ```
 
-FixtureKit is pinned to 0.1.0a8 as a **development-only dependency**; Home
+FixtureKit is pinned to 0.1.0a9 as a **development-only dependency**; Home
 Assistant users do not need to install it. This is an internal, first-party
 consumer project, not an independent endorsement. The sample is entirely
 synthetic. Projection is an allowlist, not automatic anonymization; the

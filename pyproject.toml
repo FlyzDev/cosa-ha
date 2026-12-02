@@ -11,5 +11,5 @@ testpaths = ["tests"]
 
 [dependency-groups]
 replay = ["vcrpy==9.4.2"]
-dev = ["pytest>=8,<10", "iot-fixturekit==0.1.0a6"]
+dev = ["pytest>=8,<10", "iot-fixturekit==0.1.0a7"]
 ha-test = ["homeassistant>=2025.10,<2026.1; python_version < '3.14'"]

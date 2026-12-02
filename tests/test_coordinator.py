@@ -103,3 +103,27 @@ def test_only_accepted_fresh_snapshot_advances_auditable_wallclock(monkeypatch):
     assert coordinator.last_success_wallclock == 1_600_000_000.0
     asyncio.run(coordinator.async_refresh_snapshot())
     assert coordinator.last_success_wallclock == 1_600_000_030.0
+
+
+def test_shutdown_during_refresh_does_not_return_unaccepted_snapshot():
+    async def check():
+        started = asyncio.Event()
+        release = asyncio.Event()
+
+        class PendingApi:
+            async def async_get_endpoint(self, endpoint_id):
+                started.set()
+                await release.wait()
+                return state()
+
+        coordinator = CosaCoordinator(None, PendingApi(), "device1")
+        task = asyncio.create_task(coordinator.async_refresh_snapshot())
+        await started.wait()
+        await coordinator.async_shutdown()
+        release.set()
+        with pytest.raises(RuntimeError, match="shut down"):
+            await task
+        assert coordinator.data is None
+        assert coordinator.last_success is None
+
+    asyncio.run(check())

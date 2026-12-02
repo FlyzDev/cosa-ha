@@ -45,3 +45,44 @@ def test_temperature_type_drift_is_rejected_but_measurement_changes_are_valid():
     endpoint["temperature"] = "22.2"
     with pytest.raises(CosaPayloadError, match="Invalid temperature type"):
         parse_endpoint(data, "endpoint-test-1")
+
+
+def test_out_of_order_poll_returns_only_accepted_fixture_snapshot():
+    import asyncio
+    from dataclasses import replace
+    from iot_fixturekit import build_fixture
+    from iot_fixturekit.audit import audit_json
+    from custom_components.cosa_v2.coordinator import CosaCoordinator
+
+    sources = FIXTURE.parent.parent / "fixture_sources"
+    raw = json.loads((sources / "cosa-endpoint-input.json").read_text())
+    policy = json.loads((sources / "cosa-endpoint-policy.json").read_text())
+
+    def snapshot(temperature, received_at):
+        raw["endpoint"]["temperature"] = temperature
+        fixture = build_fixture(raw, policy, profile="cosa")
+        assert not audit_json(fixture)
+        return replace(parse_endpoint(fixture["data"], "endpoint-test-1"),
+                       received_at=received_at)
+
+    newer = snapshot(23.0, 200.0)
+    older = snapshot(19.0, 199.0)
+    recovered = snapshot(24.0, 201.0)
+
+    class Client:
+        def __init__(self):
+            self.responses = iter([newer, older, recovered])
+
+        async def async_get_endpoint(self, endpoint_id):
+            assert endpoint_id == "endpoint-test-1"
+            return next(self.responses)
+
+    coordinator = CosaCoordinator(None, Client(), "endpoint-test-1")
+    assert asyncio.run(coordinator.async_refresh_snapshot()) == newer
+    accepted_at = coordinator.last_success_wallclock
+    assert asyncio.run(coordinator.async_refresh_snapshot()) == newer
+    assert coordinator.data == newer
+    assert coordinator.last_success == 200.0
+    assert coordinator.last_success_wallclock == accepted_at
+    assert asyncio.run(coordinator.async_refresh_snapshot()) == recovered
+    assert coordinator.data == recovered

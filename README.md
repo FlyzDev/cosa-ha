@@ -49,6 +49,14 @@ The [source input](tests/fixture_sources/cosa-endpoint-input.json),
 repository. Regeneration is checked by the test suite, so changes to the
 fixture contract remain reproducible.
 
+A synthetic snapshot-ordering regression also exercises the real Cosa
+coordinator: an older response cannot replace or escape the last
+accepted snapshot, and a subsequent fresh response can recover normally.
+The coordinator also rejects completion of a refresh after shutdown.
+These are offline tests with controlled timestamps, not observations
+from physical devices.
+
+
 To regenerate and audit the sample after installing the development dependencies:
 
 ```sh
@@ -59,7 +67,7 @@ uv run iot-fixture-audit tests/fixtures/cosa-endpoint.json
 uv run --group ha-test python -m pytest tests/test_fixturekit_consumer.py -q
 ```
 
-FixtureKit is pinned to 0.1.0a7 as a **development-only dependency**; Home
+FixtureKit is pinned to 0.1.0a8 as a **development-only dependency**; Home
 Assistant users do not need to install it. This is an internal, first-party
 consumer project, not an independent endorsement. The sample is entirely
 synthetic. Projection is an allowlist, not automatic anonymization; the

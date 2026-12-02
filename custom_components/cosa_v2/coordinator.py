@@ -49,10 +49,14 @@ class CosaCoordinator:
             self.consecutive_failures += 1
             self.last_error = type(error).__name__
             raise
+        if self._closed:
+            raise RuntimeError("Coordinator is shut down")
         self.apply_update(snapshot)
         self.consecutive_failures = 0
         self.last_error = None
-        return snapshot
+        # A rejected out-of-order response must not escape to HA's coordinator.
+        assert self.data is not None
+        return self.data
 
     def apply_update(self, snapshot: EndpointSnapshot) -> bool:
         if self._closed or snapshot.device_id != self.endpoint_id:
